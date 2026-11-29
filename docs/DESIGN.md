@@ -31,7 +31,7 @@ or more paired servers.
 | Fact in the server | Where | What it means |
 |---|---|---|
 | Modules add kinds of library, pages and helpers, never a place files live | `docs/MODULES.md`, `wittymodule` manifest | There's no call a module could answer to stand in for a folder |
-| Scanners walk folders by path | `filepath.WalkDir` in `internal/library/scan.go`, `audio.go`, `books.go`, `cd.go`, `creators.go`, `games.go`, `photos.go` | Every scanner would need another way to walk |
+| Scanners walk folders by path | `filepath.WalkDir` in `internal/library/scan.go`, `audio.go`, `books.go`, `cd.go`, `creators.go`, `photos.go` | Every scanner would need another way to walk |
 | FFmpeg is given a file path | about 27 `"-i"` sites: `internal/ffmpeg`, `internal/hls`, `internal/libtranscode`, `internal/bdsession`, `internal/library/audio.go`, `internal/server/api_cd.go` | Playback and probing need a URL or a pipe instead |
 | Direct play serves an open file | `http.ServeContent` / `ServeFile` in `api_play.go`, `api_music.go`, `api_music_home.go`, `api_photos.go` and others | Needs a ranged reader instead of `*os.File` |
 | Disc images are opened by path | `isofs.Open(path)` in WittyDisc; WittyDVD, WittyBluray and WittyCD helpers read by path | Needs a reader-at, and helpers can't reach the network |
