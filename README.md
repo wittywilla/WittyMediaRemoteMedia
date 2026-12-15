@@ -25,8 +25,8 @@ is no, for reasons that are in the server, not here:
    list (`mayHave` in `internal/modules/service.go`) names it, and that list holds only this project's tuner, game
    and game-streaming modules, and WittyPhotos, which uses it only to hear the server on the same machine.
 4. **The helper protocol is the wrong shape for media.** One call at a time, 1 MiB messages, 128 MiB blobs and a
-   60-second limit suit "read this photo's EXIF", not seeking through a 40 GB film. Module API 5 lets a module
-   answer HTTP routes of its own, but those answer the apps, and nothing in API 5 lets a module stand in for a
+   60-second limit suit "read this photo's EXIF", not seeking through a 40 GB film. Module API 6 lets a module
+   answer HTTP routes of its own, but those answer the apps, and nothing in API 6 lets a module stand in for a
    folder the server reads, so points 1 and 2 stand.
 
 Shipping the NAS program on its own would leave a program the server can't use. Shipping it as a read-only
@@ -52,9 +52,9 @@ server work comes first; this program is the smaller half.
 
 It is not a module and won't have a `module.json` or `sdui.json`: it runs on another machine and reaches the
 server over the network, like the apps do. If a server-side part of it is ever packaged as a module, that part
-follows the module rules of its time. Today that's module API 5, the only one the server takes: a `module.json`,
+follows the module rules of its time. Today that's module API 6, the only one the server takes: a `module.json`,
 an `sdui.json` and an `integration.json` (the server's
-[docs/MODULES-API5.md](https://github.com/wittywilla/WittyMediaServer/blob/master/docs/MODULES-API5.md)).
+[docs/MODULES-API6.md](https://github.com/wittywilla/WittyMediaServer/blob/v0.9.0-alpha/docs/MODULES-API6.md)).
 
 **Working on a Mac?** Start with WittyMediaServer's [MAC-START-HERE.md](https://github.com/wittywilla/WittyMediaServer/blob/v0.9.0-alpha/MAC-START-HERE.md): what to install, what to clone, and every Mac task in order: this repository's is item 7.1 (wittywilla/WittyMediaServer#571).
 
